@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>捲捲毛寵物旅館｜寵物寄宿／安親契約書與住宿規定</title>
+  <!-- 載入 Noto Sans TC 與 Inter 字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              bg: '#FDFBF7',
+              soft: '#F7F1E8',
+              card: '#FFFFFF',
+              border: '#EADFCF',
+              text: '#3E352F',
+              muted: '#7A6C62',
+              accent: '#C88A55',
+              accentHover: '#B37542',
+              highlight: '#FAF3E8',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* QR Code 圖片與畫布置中自適應 */
+    #qrcode-container img,
+    #qrcode-container canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.75rem;
+    }
+
+    /* 列印專用樣式：隱藏導覽列、操作按鈕與非必要裝飾，讓契約與 QR Code 立牌清晰整潔 */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #1F1A17 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #D6C7B5 !important;
+        break-inside: avoid;
+      }
+      header {
+        padding-top: 0.5rem !important;
+        padding-bottom: 1rem !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream-bg text-cream-text antialiased leading-relaxed selection:bg-cream-accent/20 selection:text-cream-accent">
+
+  <!-- 頂部品牌標題區 -->
+  <header class="bg-cream-soft border-b border-cream-border">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10 text-center">
+      <!-- 品牌小標徽章 -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-card border border-cream-border text-xs sm:text-sm font-medium text-cream-accent mb-4 shadow-2xs">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 13.5c-2.33 0-4.31 1.46-5.11 3.5h10.22c-.8-2.04-2.78-3.5-5.11-3.5zm-4.5-2.5a2 2 0 100-4 2 2 0 000 4zm9 0a2 2 0 100-4 2 2 0 000 4zm-6.5-2a2 2 0 100-4 2 2 0 000 4zm4 0a2 2 0 100-4 2 2 0 000 4z"/>
+        </svg>
+        <span>安心寄宿 ・ 溫馨照護</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-cream-text">
+        捲捲毛寵物旅館
+      </h1>
+      <p class="mt-2 text-base sm:text-lg font-medium text-cream-muted">
+        寵物寄宿／安親契約書 ＆ 入館住宿規定
+      </p>
+
+      <!-- 許可證與營業地址資訊列 -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-xs sm:text-sm text-cream-text">
+        <span class="inline-flex items-center gap-1.5 bg-cream-card border border-cream-border px-3.5 py-1.5 rounded-xl">
+          <strong class="text-cream-accent font-semibold">特定寵物業許可證字號：</strong>第O1130017 號
+        </span>
+        <span class="inline-flex items-center gap-1.5 bg-cream-card border border-cream-border px-3.5 py-1.5 rounded-xl">
+          <strong class="text-cream-accent font-semibold">寄養場所：</strong>花蓮市國民一街38號1樓
+        </span>
+      </div>
+    </div>
+
+    <!-- 黏性快速跳轉導覽列 -->
+    <nav aria-label="頁面章節導覽" class="no-print sticky top-0 z-30 bg-cream-bg/95 backdrop-blur-xs border-t border-b border-cream-border">
+      <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-center gap-2 sm:gap-4 overflow-x-auto">
+        <a
+          href="#contract-section"
+          class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cream-text hover:bg-cream-soft hover:text-cream-accent transition"
+        >
+          寵物寄宿／安親契約書
+        </a>
+        <a
+          href="#rules-section"
+          class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-cream-text hover:bg-cream-soft hover:text-cream-accent transition"
+        >
+          安親／住宿規定 (13點)
+        </a>
+        <a
+          href="#qrcode-section"
+          class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cream-accent text-white hover:bg-cream-accentHover transition shadow-2xs"
+        >
+          QR Code 分享／列印
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 主要內容容器 -->
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+
+    <!-- ==================== 第一部分：契約書正文 ==================== -->
+    <section id="contract-section" class="scroll-mt-20 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-7 rounded-full bg-cream-accent"></span>
+        <h2 class="text-xl sm:text-2xl font-bold text-cream-text">
+          寵物寄宿／安親契約書
+        </h2>
+      </div>
+
+      <!-- 立契約書人與前言卡片 -->
+      <div class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-8 shadow-2xs space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-cream-soft/70 border border-cream-border rounded-2xl p-4 sm:p-5">
+          <div>
+            <p class="text-xs font-semibold text-cream-accent uppercase tracking-wider">立契約書人（甲方）</p>
+            <p class="mt-1 text-base font-bold text-cream-text">消費者（以下簡稱甲方）</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold text-cream-accent uppercase tracking-wider">立契約書人（乙方）</p>
+            <p class="mt-1 text-base font-bold text-cream-text">犬寄養業者：捲捲毛寵物旅館（以下簡稱乙方）</p>
+            <p class="mt-0.5 text-xs sm:text-sm text-cream-muted">特定寵物業許可證字號 第O1130017 號</p>
+          </div>
+        </div>
+
+        <div class="text-sm sm:text-base text-cream-text space-y-2 leading-7">
+          <p class="font-semibold">經雙方協議並簽訂寵物寄宿/安親契約，如下列條款約定：</p>
+          <p class="bg-cream-highlight border-l-4 border-cream-accent px-4 py-3 rounded-r-xl">
+            本契約附帶之「寄宿/安親服務」，指甲方於犬之寄宿資料表中所勾選之服務內容為限，本契約附件及入館須知之內容構成契約之一部分，其效力與本契約相同。
+          </p>
+        </div>
+      </div>
+
+      <!-- 第一條至第十條條文列表 -->
+      <div class="space-y-5">
+
+        <!-- 第一條 -->
+        <article class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-7 shadow-2xs">
+          <h3 class="text-base sm:text-lg font-bold text-cream-accent mb-3">
+            第一條（寄宿服務）
+          </h3>
+          <ol class="space-y-2.5 text-sm sm:text-base text-cream-text leading-7">
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">一、</span>
+              <span>乙方應依本契約約定內容提供一定品質之寄養服務。若因可歸責於乙方或其受僱人之事由，提供之寄養服務存有瑕疵至甲方之損失者，甲方得要求減少價金、解除契約並請求對應損害賠償。</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">二、</span>
+              <span>未經甲方之同意，乙方不得將本契約之權利或義務轉讓予第三人。</span>
+            </li>
+          </ol>
+        </article>
+
+        <!-- 第二條 -->
+        <article class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-7 shadow-2xs">
+          <h3 class="text-base sm:text-lg font-bold text-cream-accent mb-3">
+            第二條（寄養費用之收取）
+          </h3>
+          <p class="text-sm sm:text-base text-cream-text leading-7">
+            甲方應於每次入住時付清單次寄養之總金額。
+          </p>
+        </article>
+
+        <!-- 第三條 -->
+        <article class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-7 shadow-2xs">
+          <h3 class="text-base sm:text-lg font-bold text-cream-accent mb-3">
+            第三條（寄宿服務應之限制）
+          </h3>
+          <ol class="space-y-2.5 text-sm sm:text-base text-cream-text leading-7">
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">一、</span>
+              <span>乙方應於寄養場所（花蓮市國民一街38號1樓）善盡良好管理寄養寵物之義務。除本協議另有規定、特殊緊急情況，或不可抗力之情況外，未經甲方同意，乙方不得將寄養犬帶離寄宿場所、轉售、轉讓或以其他變相方法作為其他用途，如有違反此項之情事，經查屬實，乙方應全額退費，絕無異議。</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">二、</span>
+              <span>甲方於約定之寄養服務期間，除經乙方同意繼續留宿外，應於約定時間將寄養犬領回，不得有誤；逾三日未接回者，乙方將依法通知動物保護主管機關依《動物保護法》相關規定處理，甲方將全額負擔滯留期間所產生之費用（含住宿、飲食、清潔費等），不得異議。</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">三、</span>
+              <span>乙方於契約期間保有評估甲方之寄養犬是否適合寄養之權，經由乙方妥善評估後認為甲方之寄養犬隻不適於寄養，乙方得隨時終止或解除契約，甲方應於乙方通知後一日內將寄養犬隻領回，不得異議。</span>
+            </li>
+          </ol>
+        </article>
+
+        <!-- 第四條 -->
+        <article class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-7 shadow-2xs">
+          <h3 class="text-base sm:text-lg font-bold text-cream-accent mb-3">
+            第四條（權利與義務）
+          </h3>
+          <ol class="space-y-2.5 text-sm sm:text-base text-cream-text leading-7">
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">一、</span>
+              <span>甲方須保證所提供之資訊合法真實，並提供緊急聯絡人之資訊以供緊急聯絡之用。</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">二、</span>
+              <span>甲方應確實填寫本契約之附件，並擔保其內容之真實，不實告知、隱匿而致其寄養犬隻之疾病、傷害、遺失、死亡、致乙方或第三人之財產損害，甲方應就此負賠償之責，絕無異議。</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">三、</span>
+              <span>寄養期間甲方寄養犬隻室內便溺造成環境嚴重髒亂，將加收清潔費用；或其寄養犬隻造成乙方場地設施破壞、毀損，甲方須照價賠償。</span>
+            </li>
+          </ol>
+        </article>
+
+        <!-- 第五條 -->
+        <article class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-7 shadow-2xs">
+          <h3 class="text-base sm:text-lg font-bold text-cream-accent mb-3">
+            第五條（犬於寄養期間有異常狀況之處理）
+          </h3>
+          <div class="space-y-2.5 text-sm sm:text-base text-cream-text leading-7">
+            <p>
+              於寄養期間，乙方發現甲方之寄養犬身體健康有異常狀況時（如發燒、持續性腹瀉嘔吐、肺炎或其他異常），應立即妥善處理，並通知甲方或其緊急聯絡人。
+            </p>
+            <p>
+              如情況緊急就近送醫或送至甲方指定之獸醫診療機構，其相關醫療費用、來回車資及醫療費用由甲方全額負擔。
+            </p>
+          </div>
+        </article>
+
+        <!-- 第六條 -->
+        <article class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-7 shadow-2xs">
+          <h3 class="text-base sm:text-lg font-bold text-cream-accent mb-3">
+            第六條（除外責任）
+          </h3>
+          <p class="text-sm sm:text-base text-cream-text mb-2.5 leading-7">
+            乙方對於下列事由所致之損失不負損害賠償責任：
+          </p>
+          <ol class="space-y-2.5 text-sm sm:text-base text-cream-text leading-7">
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">一、</span>
+              <span>受寄養之犬直接或間接因本身固有疾病或現有疾病而引發事故（如心臟病、癲癇、氣喘、過敏等）。</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">二、</span>
+              <span>受寄養之犬因不可歸責於乙方之事由而引發固有疾病或現有疾病（如心臟病、癲癇、氣喘、過敏等）。</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">三、</span>
+              <span>甲方未據實告知受寄養之犬體況狀況而引發事故。</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">四、</span>
+              <span>獸醫診療機構之醫護人員或其受僱人，受任人對受託之犬執行醫療行為而造成之損失。</span>
+            </li>
+          </ol>
+        </article>
+
+        <!-- 第七條（特別約定／備註事項） -->
+        <article class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-7 shadow-2xs">
+          <h3 class="text-base sm:text-lg font-bold text-cream-accent mb-3">
+            第七條（特別約定／備註事項）
+          </h3>
+          <p class="text-sm sm:text-base text-cream-text leading-7 mb-4">
+            鑑於乙方設備與耗材之區別，乙方保留本契約另行約定之權利，包含不限於備註、付款及注意事項說明，經由甲方同意則為本契約之一部分，但乙方增加部分與本約牴觸無效。
+          </p>
+
+          <!-- 可現場檢視與填寫的特別備註區 -->
+          <div class="bg-cream-soft/70 border border-cream-border rounded-2xl p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label for="special-notes-input" class="text-sm font-bold text-cream-text">
+                ＊乙方增加備註以及注意事項：
+              </label>
+              <button
+                type="button"
+                id="clear-notes-btn"
+                class="no-print text-xs text-cream-muted hover:text-cream-accent underline underline-offset-2 cursor-pointer"
+              >
+                清除備註內容
+              </button>
+            </div>
+            <textarea
+              id="special-notes-input"
+              rows="3"
+              placeholder="（如無額外個別約定則依本契約及入館規定辦理；現場若有個別約定事項可於此輸入檢視或列印）"
+              class="w-full rounded-xl border border-cream-border bg-cream-card px-3.5 py-2.5 text-sm text-cream-text placeholder-cream-muted/70 focus:outline-none focus:ring-2 focus:ring-cream-accent/40 focus:border-cream-accent transition"
+            ></textarea>
+          </div>
+        </article>
+
+        <!-- 第八條 -->
+        <article class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-7 shadow-2xs">
+          <h3 class="text-base sm:text-lg font-bold text-cream-accent mb-3">
+            第八條（照護與責任歸屬原則）
+          </h3>
+          <ol class="space-y-3 text-sm sm:text-base text-cream-text leading-7">
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">一、</span>
+              <div class="space-y-2">
+                <p>乙方於營業時間及照護時段內，應盡善良管理人之注意提供寄養／安親服務；若因可歸責於乙方或其受僱人、代理人之故意或過失致寄養犬隻受傷、生病、走失或死亡，乙方應依法負損害賠償責任。</p>
+                <p>寄養犬隻於服務期間發生身體不適、異常狀況或突發事故時，乙方應立即妥善處理並通知甲方或緊急聯絡人；情況緊急時，得先送往甲方指定之動物醫院（未指定或情況急迫時得就近送醫），相關合理醫療費用及必要交通費用由甲方負擔（但因可歸責於乙方之事由所致者，由乙方負擔）。</p>
+              </div>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">二、</span>
+              <span>針對夜間非營業時間（例如每日晚上 7 時至翌日早上 8 時）之照護安排，乙方已於契約中明確說明人力配置、監視器與安全措施；若該時段發生突發狀況，乙方將於發現後第一時間通知甲方並協助送醫，惟非因乙方未盡合理照護或過失所致之損害，乙方不負賠償責任。</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">三、</span>
+              <span>針對外出散步、防蟲蚤噴使用、零食提供或鮮食覆熱等項目，若甲方已事先告知犬隻過敏史、腸胃狀況或特殊禁忌，乙方應依約避開相關成分或品項；若因甲方未據實告知或隱瞞健康、病史、攻擊性或提供之自備物品瑕疵所致之損害，除可歸責於乙方之故意或過失外，由甲方依法負擔相應責任，並賠償因此致乙方或第三人所受之損害。</span>
+            </li>
+          </ol>
+        </article>
+
+        <!-- 第九條 -->
+        <article class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-7 shadow-2xs">
+          <h3 class="text-base sm:text-lg font-bold text-cream-accent mb-3">
+            第九條（契約解除、終止與退費）
+          </h3>
+          <ol class="space-y-3 text-sm sm:text-base text-cream-text leading-7">
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">一、</span>
+              <div>
+                <p class="font-semibold">送交寄養／安親前，甲方任意解除契約：</p>
+                <p>甲方於服務實施前得隨時解除契約。乙方應於解約日後 3 日內，將已收取之費用退還予甲方，並得依下列方式之一收取手續費：收取契約總費用之 5%。</p>
+              </div>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">二、</span>
+              <div>
+                <p class="font-semibold">寄養／安親實施後，甲方任意終止契約：</p>
+                <p>除單次服務另有約定外，甲方於服務實施後得隨時終止契約。乙方應於終止日後 3 日內，退還已收費用中尚未提供服務之金額，並扣除已接受服務之費用及前款約定之手續費。</p>
+              </div>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">三、</span>
+              <div>
+                <p class="font-semibold">可歸責於乙方之事由，解除或終止契約：</p>
+                <p>未經甲方同意，乙方擅自將契約全部或部分轉讓／委由他人代為履行、變更服務地點或變更約定之照護人員，致甲方解除或終止契約者，乙方應於解除或終止日後 3 日內退還相關費用（尚未提供之服務應全額退還；已提供者依已接受服務比例計算扣除），且不得收取任何手續費；甲方另受有損害者，乙方並應依法賠償。</p>
+              </div>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-semibold text-cream-accent shrink-0">四、</span>
+              <div>
+                <p class="font-semibold">不可歸責於雙方之事由，解除或終止契約：</p>
+                <p>因天災、事變、政府法令等不可抗力，或因寄養犬隻死亡、疾病、健康情形不佳、嚴重抗拒或適應不良致難以繼續接受服務，而解除或終止契約者，雙方皆得解約或終止。乙方應於解除或終止日後 3 日內，退還尚未提供或未接受服務之費用，且嚴格禁止扣除任何手續費。</p>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <!-- 第十條 -->
+        <article class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-7 shadow-2xs">
+          <h3 class="text-base sm:text-lg font-bold text-cream-accent mb-3">
+            第十條（管轄法院）
+          </h3>
+          <p class="text-sm sm:text-base text-cream-text leading-7">
+            因本契約所生之訴訟，雙方合意以 <strong>花蓮地方法院</strong> 為第一審管轄法院。
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==================== 第二部分：捲捲毛安親／住宿規定 ==================== -->
+    <section id="rules-section" class="scroll-mt-20 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-7 rounded-full bg-cream-accent"></span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-cream-text">
+            補充：捲捲毛安親／住宿規定
+          </h2>
+          <p class="text-xs sm:text-sm text-cream-muted mt-0.5">
+            為維護每位毛孩的安全與舒適環境，請家長詳閱以下 13 項入館須知
+          </p>
+        </div>
+      </div>
+
+      <div class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-8 shadow-2xs">
+        <ol class="space-y-4 text-sm sm:text-base text-cream-text leading-7">
+          <li class="flex items-start gap-3 pb-3.5 border-b border-cream-border/60">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">1</span>
+            <span>狗狗初次入館住宿或超過半年未入館住宿，請先預約宿前安親，由本館評估確認後，方可預約住宿。</span>
+          </li>
+          <li class="flex items-start gap-3 pb-3.5 border-b border-cream-border/60">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">2</span>
+            <span>本館為預約制，為保障館內狗狗權益，接待前需先將館內狗狗帶回房內休息＆等待，以免造成衝突及緊張焦慮，因此入館請於約定時間抵達（勿提早或遲到），若無法準時，煩請提前告知。</span>
+          </li>
+          <li class="flex items-start gap-3 pb-3.5 border-b border-cream-border/60">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">3</span>
+            <span>帶有傳染性病症的狗狗無法入館，且需確實做到定期使用體內及體外驅蟲預防藥，若入館期間發現狗狗有寄生蟲，將酌收消毒清潔費1000元起並且洗除蚤浴（費用另計），情況嚴重將通知家長帶回。</span>
+          </li>
+          <li class="flex items-start gap-3 pb-3.5 border-b border-cream-border/60">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">4</span>
+            <span>請主動說明狗狗所有相關病史，包含施打疫苗及近期有無就醫紀錄、近期健康狀況與需注意事項等，作為照護參考並達成雙方共識，切勿隱瞞導致遺憾發生，本館也無法為其負責。</span>
+          </li>
+          <li class="flex items-start gap-3 pb-3.5 border-b border-cream-border/60">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">5</span>
+            <span>本館為不關籠之開放式空間，會按照狗狗個性、社交狀況決定其活動空間；若出現情緒激動、主動攻擊、焦慮嚴重，則視情況將狗狗安排於房內（或獨立空間）休息、分流活動。</span>
+          </li>
+          <li class="flex items-start gap-3 pb-3.5 border-b border-cream-border/60">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">6</span>
+            <span>無法接待未定期施打疫苗、未定期體內外驅蟲與有傳染疾病、具有攻擊性、嚴重分離焦慮、嚴重吠叫、患有重大疾病、心臟病、年齡過高的狗狗。</span>
+          </li>
+          <li class="flex items-start gap-3 pb-3.5 border-b border-cream-border/60">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">7</span>
+            <span>住宿、安親期間如遇狗狗發情，本館必須將其隔離於獨立空間或房間內，或通知由家長接回。</span>
+          </li>
+          <li class="flex items-start gap-3 pb-3.5 border-b border-cream-border/60">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">8</span>
+            <span>本館位於住宅區週邊，若狗狗慣性吠叫，恐無法安排入館。</span>
+          </li>
+          <li class="flex items-start gap-3 pb-3.5 border-b border-cream-border/60">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">9</span>
+            <span>入館前請先為狗狗洗澡，狗狗抵達時若身有髒污或不潔氣味，需於本館進行洗澡（費用另計）後方可入住。</span>
+          </li>
+          <li class="flex items-start gap-3 pb-3.5 border-b border-cream-border/60">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">10</span>
+            <span>本館無代煮服務，鮮食請自行烹調後妥善保存，並請先自行分裝每餐份量、清楚標示用餐日期，本館將以微波覆熱方式提供，且食用後狀況概不負責。</span>
+          </li>
+          <li class="flex items-start gap-3 pb-3.5 border-b border-cream-border/60">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">11</span>
+            <span>若狗狗在住宿、安親期間內有身體不適異常或過度緊張不適應等情況，會先與家長聯繫，必要時請家長接回。如遇緊急狀況會立即帶狗狗前往指定動物醫院檢查與治療，醫療費用則由家長全額支付。</span>
+          </li>
+          <li class="flex items-start gap-3 pb-3.5 border-b border-cream-border/60">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">12</span>
+            <span>若狗狗室內便溺造成環境嚴重髒亂，將加收清潔費用500元/次。</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cream-soft text-cream-accent font-bold text-xs shrink-0 mt-0.5">13</span>
+            <span>若狗狗造成館內設施破壞、毀損，家長需照價賠償。</span>
+          </li>
+        </ol>
+
+        <!-- 底部醒目提示框 -->
+        <div class="mt-7 bg-cream-highlight border-2 border-cream-accent/40 rounded-2xl p-4 sm:p-5 text-center">
+          <p class="text-sm sm:text-base font-bold text-cream-text">
+            【以上須知，請合併館內填寫之住宿安親同意書條例為準】
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第三部分：QR Code 分享／列印區塊 ==================== -->
+    <section id="qrcode-section" class="scroll-mt-20 space-y-6">
+      <div class="flex items-center gap-3">
+        <span class="w-1.5 h-7 rounded-full bg-cream-accent"></span>
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold text-cream-text">
+            契約網頁 QR Code（顧客掃描 ／ 櫃台列印）
+          </h2>
+          <p class="text-xs sm:text-sm text-cream-muted mt-0.5">
+            自動偵測目前網頁網址並產生高解析度 QR Code，可直接下載圖片或列印放置櫃台
+          </p>
+        </div>
+      </div>
+
+      <div class="print-card bg-cream-card border border-cream-border rounded-3xl p-6 sm:p-8 shadow-2xs">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- 左側：QR Code 展示立牌卡 -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center bg-cream-soft/80 border border-cream-border rounded-3xl p-6 text-center">
+            <p class="text-xs font-bold tracking-wider text-cream-accent uppercase mb-1">
+              捲捲毛寵物旅館
+            </p>
+            <p class="text-sm font-bold text-cream-text mb-4">
+              掃描閱讀寄宿／安親契約與規定
+            </p>
+            <div class="bg-white p-4 rounded-2xl border border-cream-border shadow-2xs flex items-center justify-center min-h-[212px] min-w-[212px]">
+              <div id="qrcode-container" aria-label="捲捲毛寵物旅館契約書 QR Code"></div>
+            </div>
+            <p id="qr-status" class="mt-3 text-xs text-cream-muted">
+              請使用手機相機掃描上方 QR Code
+            </p>
+          </div>
+
+          <!-- 右側：網址調整與下載／列印控制區 -->
+          <div class="no-print md:col-span-7 space-y-5">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label for="page-url-input" class="text-sm font-bold text-cream-text">
+                  QR Code 對應網址（自動抓取當前網址）
+                </label>
+                <button
+                  type="button"
+                  id="reset-current-url-btn"
+                  class="text-xs font-medium text-cream-accent hover:text-cream-accentHover underline underline-offset-2 cursor-pointer"
+                >
+                  重設為目前網頁網址
+                </button>
+              </div>
+              <input
+                type="url"
+                id="page-url-input"
+                placeholder="https://..."
+                class="w-full rounded-2xl border border-cream-border bg-cream-bg px-4 py-3 text-sm text-cream-text focus:outline-none focus:ring-2 focus:ring-cream-accent/40 focus:border-cream-accent transition"
+              />
+              <p class="mt-1.5 text-xs text-cream-muted">
+                提示：若您將此網頁部署至正式網址，系統會自動帶入該網址；您也可手動貼上正式網址即時更新 QR Code。
+              </p>
+            </div>
+
+            <!-- 操作按鈕群組 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button
+                type="button"
+                id="download-qr-btn"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-cream-accent hover:bg-cream-accentHover active:scale-[0.99] text-white font-semibold px-4 py-3.5 text-sm shadow-2xs transition cursor-pointer disabled:opacity-40"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>下載 QR Code 圖片 (PNG)</span>
+              </button>
+
+              <button
+                type="button"
+                id="copy-url-btn"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-2xl bg-cream-soft hover:bg-cream-border/70 active:scale-[0.99] text-cream-text font-semibold px-4 py-3.5 text-sm transition cursor-pointer"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cream-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span id="copy-url-text">複製網址</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="print-page-btn"
+              class="w-full inline-flex items-center justify-center gap-2 rounded-2xl border border-cream-border bg-cream-card hover:bg-cream-soft text-cream-text font-semibold px-4 py-3 text-sm transition cursor-pointer"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-cream-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              <span>列印契約書與 QR Code</span>
+            </button>
+
+            <!-- 友善回饋提示條 -->
+            <div
+              id="feedback-toast"
+              role="status"
+              aria-live="polite"
+              class="hidden rounded-xl bg-cream-text text-cream-card px-4 py-2.5 text-xs sm:text-sm font-medium text-center"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾資訊 -->
+  <footer class="bg-cream-soft border-t border-cream-border mt-12 py-8 px-4 text-center text-xs sm:text-sm text-cream-muted space-y-1">
+    <p class="font-bold text-cream-text">捲捲毛寵物旅館</p>
+    <p>特定寵物業許可證字號 第O1130017 號 ｜ 花蓮市國民一街38號1樓</p>
+    <p class="text-xs pt-1">本契約與入館須知內容構成完整契約之一部分，感謝您的配合與信任。</p>
+  </footer>
+
+  <script>
+    (function () {
+      const QR_EXPORT_SIZE = 512;
+
+      const pageUrlInput = document.getElementById('page-url-input');
+      const qrContainer = document.getElementById('qrcode-container');
+      const qrStatus = document.getElementById('qr-status');
+      const downloadQrBtn = document.getElementById('download-qr-btn');
+      const copyUrlBtn = document.getElementById('copy-url-btn');
+      const copyUrlText = document.getElementById('copy-url-text');
+      const resetCurrentUrlBtn = document.getElementById('reset-current-url-btn');
+      const printPageBtn = document.getElementById('print-page-btn');
+      const feedbackToast = document.getElementById('feedback-toast');
+
+      const specialNotesInput = document.getElementById('special-notes-input');
+      const clearNotesBtn = document.getElementById('clear-notes-btn');
+
+      let toastTimeout = null;
+
+      /**
+       * 顯示非侵入式提示訊息（取代原生 alert）
+       */
+      function showToast(message) {
+        if (!feedbackToast) return;
+        feedbackToast.textContent = message;
+        feedbackToast.classList.remove('hidden');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          feedbackToast.classList.add('hidden');
+        }, 2800);
+      }
+
+      /**
+       * 取得目前網頁網址
+       */
+      function getCurrentPageUrl() {
+        return window.location.href || '';
+      }
+
+      /**
+       * 渲染高解析度 QR Code
+       */
+      function generateQRCode(targetUrl) {
+        const cleanUrl = (targetUrl || '').trim();
+        qrContainer.innerHTML = '';
+
+        if (!cleanUrl) {
+          downloadQrBtn.disabled = true;
+          qrStatus.textContent = '請輸入網址以產生 QR Code';
+          return;
+        }
+
+        if (typeof window.QRCode === 'undefined') {
+          downloadQrBtn.disabled = true;
+          qrStatus.textContent = 'QR Code 元件載入失敗，請重新整理頁面';
+          return;
+        }
+
+        try {
+          new window.QRCode(qrContainer, {
+            text: cleanUrl,
+            width: QR_EXPORT_SIZE,
+            height: QR_EXPORT_SIZE,
+            colorDark: '#2E251F',
+            colorLight: '#FFFFFF',
+            correctLevel: window.QRCode.CorrectLevel.H,
+          });
+
+          // 畫面顯示尺寸設為 180px，保留 512px 原始解析度供下載
+          const img = qrContainer.querySelector('img');
+          const canvas = qrContainer.querySelector('canvas');
+          if (img) {
+            img.style.width = '180px';
+            img.style.height = '180px';
+          }
+          if (canvas) {
+            canvas.style.width = '180px';
+            canvas.style.height = '180px';
+          }
+
+          downloadQrBtn.disabled = false;
+          qrStatus.textContent = '請使用手機相機掃描上方 QR Code';
+        } catch (err) {
+          console.error('QR Code 產生失敗：', err);
+          downloadQrBtn.disabled = true;
+          qrStatus.textContent = '網址過長或無法編碼，請檢查網址格式';
+        }
+      }
+
+      /**
+       * 下載含白色留白邊框 (Quiet Zone) 的高解析度 PNG 圖片
+       */
+      function downloadQRCodePNG() {
+        const cleanUrl = pageUrlInput.value.trim();
+        if (!cleanUrl) {
+          showToast('請先輸入有效網址再下載圖片');
+          return;
+        }
+
+        try {
+          const canvas = qrContainer.querySelector('canvas');
+          const img = qrContainer.querySelector('img');
+          const padding = 36;
+          const totalSize = QR_EXPORT_SIZE + padding * 2;
+
+          const exportCanvas = document.createElement('canvas');
+          exportCanvas.width = totalSize;
+          exportCanvas.height = totalSize;
+          const ctx = exportCanvas.getContext('2d');
+
+          if (!ctx) {
+            showToast('無法建立下載畫布，請嘗試右鍵儲存圖片');
+            return;
+          }
+
+          // 填滿純白底色以確保掃描穩定度
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, totalSize, totalSize);
+
+          if (canvas) {
+            ctx.drawImage(canvas, padding, padding, QR_EXPORT_SIZE, QR_EXPORT_SIZE);
+            triggerDownload(exportCanvas.toDataURL('image/png'));
+          } else if (img && img.src) {
+            const tempImg = new Image();
+            tempImg.crossOrigin = 'anonymous';
+            tempImg.onload = function () {
+              ctx.drawImage(tempImg, padding, padding, QR_EXPORT_SIZE, QR_EXPORT_SIZE);
+              triggerDownload(exportCanvas.toDataURL('image/png'));
+            };
+            tempImg.onerror = function () {
+              triggerDownload(img.src);
+            };
+            tempImg.src = img.src;
+          } else {
+            showToast('找不到可下載的 QR Code 圖片');
+          }
+        } catch (error) {
+          console.error('下載 QR Code 失敗：', error);
+          showToast('下載發生錯誤，請稍後再試');
+        }
+      }
+
+      function triggerDownload(dataUrl) {
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = '捲捲毛寵物旅館_契約書QRCode.png';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        showToast('已開始下載高解析度 QR Code (PNG)');
+      }
+
+      /**
+       * 複製網址至剪貼簿（含 iframe 相容備援）
+       */
+      function copyPageUrl() {
+        const text = pageUrlInput.value.trim();
+        if (!text) {
+          showToast('目前沒有可複製的網址');
+          return;
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(
+            () => onCopyDone(),
+            () => fallbackCopy(text)
+          );
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (ok) {
+            onCopyDone();
+          } else {
+            showToast('複製失敗，請手動選取網址複製');
+          }
+        } catch (e) {
+          showToast('複製失敗，請手動選取網址複製');
+        }
+      }
+
+      function onCopyDone() {
+        copyUrlText.textContent = '已複製網址！';
+        showToast('網址已複製到剪貼簿');
+        setTimeout(() => {
+          copyUrlText.textContent = '複製網址';
+        }, 2000);
+      }
+
+      // 事件綁定
+      pageUrlInput.addEventListener('input', function (e) {
+        generateQRCode(e.target.value);
+      });
+
+      resetCurrentUrlBtn.addEventListener('click', function () {
+        const current = getCurrentPageUrl();
+        pageUrlInput.value = current;
+        generateQRCode(current);
+        showToast('已重設為目前網頁網址');
+      });
+
+      downloadQrBtn.addEventListener('click', downloadQRCodePNG);
+      copyUrlBtn.addEventListener('click', copyPageUrl);
+      printPageBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      if (clearNotesBtn && specialNotesInput) {
+        clearNotesBtn.addEventListener('click', function () {
+          specialNotesInput.value = '';
+        });
+      }
+
+      // 初始化載入當前網頁網址並產生 QR Code
+      function init() {
+        const initialUrl = getCurrentPageUrl();
+        pageUrlInput.value = initialUrl;
+        generateQRCode(initialUrl);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
